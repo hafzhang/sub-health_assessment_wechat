@@ -1,0 +1,36 @@
+<!-- pages/history/history.wxml -->
+<view class="page-container">
+  <!-- 折线图 -->
+  <view class="card chart-card" wx:if="{{hasRecords}}">
+    <view class="section-title">总分趋势</view>
+    <view class="chart-wrap">
+      <canvas type="2d" id="chartCanvas" class="chart-canvas"
+        style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;">
+      </canvas>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="record-list" wx:if="{{hasRecords}}">
+    <view class="card record-item" wx:for="{{records}}" wx:key="id"
+          data-index="{{index}}" bindtap="viewRecord">
+      <view class="record-left">
+        <view class="record-icon" style="background-color: {{item.levelColor}};">{{item.levelIcon}}</view>
+        <view class="record-info">
+          <text class="record-date">{{item.date}}</text>
+          <text class="record-level" style="color: {{item.levelColor}};">{{item.levelText}}</text>
+        </view>
+      </view>
+      <view class="record-score">{{item.totalScore}}<text class="record-max">/30</text></view>
+      <text class="record-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!hasRecords}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">还没有测评记录</text>
+    <text class="empty-sub">去测一次吧</text>
+    <button class="btn-primary btn-empty" bindtap="goAssessment">开始测评</button>
+  </view>
+</view>

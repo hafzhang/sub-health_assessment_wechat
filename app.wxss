@@ -1,0 +1,75 @@
+/**app.wxss**/
+page {
+  background-color: #f7f8fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1a1a1a;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+/* 通用卡片 */
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 主按钮 */
+.btn-primary {
+  background-color: #52c41a;
+  color: #ffffff;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  padding: 24rpx 0;
+  text-align: center;
+  border: none;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+/* 次要按钮 */
+.btn-secondary {
+  background-color: #ffffff;
+  color: #52c41a;
+  border: 2rpx solid #52c41a;
+  border-radius: 48rpx;
+  font-size: 28rpx;
+  padding: 20rpx 0;
+  text-align: center;
+}
+
+.btn-secondary::after {
+  border: none;
+}
+
+/* 等级颜色 */
+.level-green { color: #52c41a; }
+.level-yellow { color: #faad14; }
+.level-orange { color: #fa8c16; }
+.level-red { color: #f5222d; }
+
+.bg-green { background-color: #52c41a; }
+.bg-yellow { background-color: #faad14; }
+.bg-orange { background-color: #fa8c16; }
+.bg-red { background-color: #f5222d; }
+
+/* 文字辅助 */
+.text-secondary { color: #666666; }
+.text-center { text-align: center; }
+
+/* 标签 */
+.tag {
+  display: inline-block;
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+}
+.tag-good { background: #f6ffed; color: #52c41a; }
+.tag-warn { background: #fffbe6; color: #faad14; }
+.tag-danger { background: #fff2e8; color: #fa8c16; }
+.tag-severe { background: #fff1f0; color: #f5222d; }

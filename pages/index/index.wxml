@@ -1,0 +1,46 @@
+<!-- pages/index/index.wxml -->
+<view class="page-container">
+  <!-- Banner区域 -->
+  <view class="banner card">
+    <view class="banner-icon">💚</view>
+    <view class="banner-title">亚健康隐形信号小测评</view>
+    <view class="banner-subtitle">5个维度 · 15道题目 · 2分钟了解你的亚健康状态</view>
+    <button class="btn-primary btn-start" bindtap="startAssessment">开始测评</button>
+  </view>
+
+  <!-- 上次测评摘要 -->
+  <view class="card last-result" wx:if="{{hasLastResult}}" bindtap="viewLastResult">
+    <view class="last-result-header">
+      <text class="last-result-label">上次测评结果</text>
+      <text class="last-result-link">查看详情 ></text>
+    </view>
+    <view class="last-result-body">
+      <view class="last-result-icon" style="background-color: {{lastResult.levelColor}};">{{lastResult.levelIcon}}</view>
+      <view class="last-result-info">
+        <text class="last-result-score">{{lastResult.totalScore}}/30</text>
+        <text class="last-result-level" style="color: {{lastResult.levelColor}};">{{lastResult.levelText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 每日健康小贴士 -->
+  <view class="card tip-card" wx:if="{{dailyTip}}">
+    <view class="tip-header">
+      <text class="tip-tag">{{dailyTip.category}}</text>
+      <text class="tip-label">每日健康贴士</text>
+    </view>
+    <text class="tip-text">{{dailyTip.text}}</text>
+  </view>
+
+  <!-- 历史记录入口 -->
+  <view class="card history-entry" bindtap="goToHistory">
+    <text class="history-icon">📊</text>
+    <text class="history-text">历史记录</text>
+    <text class="history-arrow">></text>
+  </view>
+
+  <!-- 广告位预留 -->
+  <view class="ad-placeholder">
+    <!-- <ad unit-id="your-ad-unit-id" ad-intervals="30"></ad> -->
+  </view>
+</view>

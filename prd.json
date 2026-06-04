@@ -1,0 +1,229 @@
+{
+  "project": "亚健康隐形信号小测评",
+  "branchName": "ralph/sub-health-assessment",
+  "description": "微信小程序健康自测工具 — 用户通过5维度15道题目获得亚健康画像，包含雷达图可视化、等级评定和针对性改善建议。纯本地运行，无需后端和登录。",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "项目初始化与全局配置",
+      "description": "As a developer, I need to initialize the WeChat Mini Program project with correct directory structure and global config so that all subsequent features have a proper foundation.",
+      "acceptanceCriteria": [
+        "创建 app.js、app.json、app.wxss 全局文件",
+        "app.json 中注册 4 个页面路由：pages/index/index、pages/assessment/assessment、pages/result/result、pages/history/history",
+        "app.json 配置窗口样式：navigationBarTitleText='亚健康隐形信号小测评'、navigationBarBackgroundColor='#52c41a'、backgroundColor='#f7f8fa'",
+        "创建 utils/、components/、pages/、assets/images/ 目录结构",
+        "创建 4 个页面目录，每个包含 .js/.json/.wxml/.wxss 四件套",
+        "项目在微信开发者工具中能正常编译运行，显示空白页面"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "所有后续故事依赖此基础结构"
+    },
+    {
+      "id": "US-002",
+      "title": "题目数据模块 questions.js",
+      "description": "As a developer, I need the 15 questions structured as a JS data module so that the assessment page and calculator can consume it.",
+      "acceptanceCriteria": [
+        "创建 utils/questions.js，导出包含 15 道题的 questions 数组",
+        "每道题包含 id（如'A1'）、dimension（A/B/C/D/E）、dimensionName（如'睡眠与精力'）、title、options 数组",
+        "每个 option 包含 label（选项文字）和 score（0/1/2）",
+        "A 维度 3 题（A1-A3）、B 维度 3 题（B1-B3）、C 维度 3 题（C1-C3）、D 维度 3 题（D1-D3）、E 维度 3 题（E1-E3），共 15 题",
+        "题目内容与文档第四节完全一致",
+        "module.exports 导出 questions 数组，其他模块可正确 require"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "评分计算引擎 calculator.js",
+      "description": "As a developer, I need a scoring engine that takes user answers and returns total score, level, dimension details, and suggestions so that the result page can render correctly.",
+      "acceptanceCriteria": [
+        "创建 utils/calculator.js，导出 calculateResult(answers) 函数",
+        "answers 参数格式为 { 'A1': 0, 'A2': 2, 'A3': 1, ... }（题目id → 分数）",
+        "按维度汇总得分：dimension 取 questionId 的首字母，A/B/C/D/E 各 3 题",
+        "totalScore = 5 个维度得分之和（0-30）",
+        "等级判定：0-6 green/绿灯、7-12 yellow/黄灯、13-22 orange/橙灯、23-30 red/红灯",
+        "维度状态判定：0-1 良好、2-3 轻度预警、4-5 中度预警、6 重度预警",
+        "返回对象包含 totalScore、level、levelText、levelColor、dimensions（数组含 key/name/score/status）、suggestions（score>=3 的维度数组）",
+        "各等级文案与文档第六节一致（绿灯/黄灯/橙灯/红灯文案）",
+        "全选0分返回 level='green'，全选2分返回 level='red'"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": "依赖 US-002 的题目数据结构"
+    },
+    {
+      "id": "US-004",
+      "title": "本地存储工具 storage.js",
+      "description": "As a developer, I need a storage utility to save and retrieve assessment history so that the history page can display past records.",
+      "acceptanceCriteria": [
+        "创建 utils/storage.js，使用 wx.setStorageSync / wx.getStorageSync",
+        "实现 saveRecord(record) 函数：将记录插入数组头部，超过 12 条时移除最旧的",
+        "实现 getRecords() 函数：返回记录数组，无记录时返回空数组",
+        "实现 getLastRecord() 函数：返回最近一条记录，无记录时返回 null",
+        "实现 clearRecords() 函数：清空所有记录",
+        "存储 key 为 'assessment_history'",
+        "单条记录结构包含 id、timestamp、date、totalScore、level、dimensions（{A:4,B:3,...}）、answers"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "每日健康小贴士数据 tips.js",
+      "description": "As a developer, I need a tips data file with health tips and a getDailyTip function so that the home page can display one tip per day.",
+      "acceptanceCriteria": [
+        "创建 utils/tips.js，导出 tips 数组和 getDailyTip() 函数",
+        "tips 数组包含至少 20 条健康小贴士，每条含 id、category（睡眠/运动/饮食/情绪/体态）、text",
+        "getDailyTip() 根据当天日期（YYYYMMDD 格式转数字）对 tips.length 取模，返回当天对应贴士",
+        "同一天多次调用返回相同贴士",
+        "module.exports 正确导出 tips 和 getDailyTip"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "全局样式 app.wxss 与改善建议数据",
+      "description": "As a developer, I need global styles and improvement suggestion data so that all pages share consistent theming and the result page can display dimension-specific advice.",
+      "acceptanceCriteria": [
+        "app.wxss 定义全局 CSS 变量和通用样式类：page 背景色 #f7f8fa、card 白色圆角卡片、主按钮绿色 #52c41a",
+        "创建 utils/suggestions.js，导出 5 个维度的改善建议数据",
+        "每个维度包含 dimension（A/B/C/D/E）、name、threshold（>=3时展示）、items（建议列表，每个为字符串）",
+        "建议内容与文档第七节一致（A 睡眠4条、B 情绪4条、C 消化4条、D 免疫4条、E 疼痛4条）",
+        "所有页面正确继承全局样式"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-007",
+      "title": "进度条组件 progress-bar",
+      "description": "As a developer, I need a reusable progress bar component so that the assessment page can show question progress.",
+      "acceptanceCriteria": [
+        "创建 components/progress-bar/ 目录，包含 .js/.json/.wxml/.wxss 四件套",
+        "组件接受 properties：current（当前题号，从1开始）、total（总题数15）",
+        "显示文字 '3/15' 格式和百分比进度",
+        "进度条使用绿色渐变填充，背景灰色，圆角样式",
+        "在 assessment.json 中注册组件并验证可引用"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-008",
+      "title": "雷达图组件 radar-chart",
+      "description": "As a developer, I need a radar chart component drawn with Canvas 2D so that the result page can visualize 5-dimension scores.",
+      "acceptanceCriteria": [
+        "创建 components/radar-chart/ 目录，包含 .js/.json/.wxml/.wxss 四件套",
+        "wxml 中包含 type='2d' 的 canvas 元素",
+        "组件接受 properties：dimensions（数组 [{key,name,score}]）、levelColor（等级颜色字符串）",
+        "绘制五边形网格背景，5 条轴，每轴最大值 6，3 层网格线",
+        "绘制数据多边形，用 levelColor 半透明填充（opacity 0.3），描边用 levelColor",
+        "各轴顶端标注维度名称（如'睡眠与精力'），字号 24rpx",
+        "各数据点旁标注分数数字",
+        "使用 Canvas 2D API，兼容基础库 2.9.0+",
+        "在 result.json 中注册组件"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": "依赖 US-003 的维度数据结构"
+    },
+    {
+      "id": "US-009",
+      "title": "首页 index 页面",
+      "description": "As a user, I want to see the assessment entry point, last result summary, and daily tip on the home page so that I can quickly start the assessment.",
+      "acceptanceCriteria": [
+        "页面顶部展示标题'亚健康隐形信号小测评'和副标题'5个维度·15道题目·2分钟了解你的亚健康状态'",
+        "有醒目的绿色'开始测评'按钮，点击跳转 /pages/assessment/assessment",
+        "如有历史记录（调用 storage.getLastRecord()），展示上次测评摘要卡片：总分、等级图标、等级文字、'查看详情'链接",
+        "'查看详情'点击后将 lastResult 数据存入全局 globalData 并跳转 result 页",
+        "展示每日健康小贴士卡片：类别标签 + 贴士文字，调用 getDailyTip()",
+        "底部有'历史记录'入口，点击跳转 /pages/history/history",
+        "底部预留 banner 广告位区域，使用 <ad> 组件占位",
+        "页面样式：白色卡片布局，间距合理，符合配色方案"
+      ],
+      "priority": 9,
+      "passes": false,
+      "notes": "依赖 US-004 storage、US-005 tips"
+    },
+    {
+      "id": "US-010",
+      "title": "答题页 assessment 页面",
+      "description": "As a user, I want to answer questions one by one with swipe navigation so that I can complete the assessment smoothly.",
+      "acceptanceCriteria": [
+        "顶部使用 progress-bar 组件显示当前进度（如 3/15）",
+        "进度条下方显示当前题目所属维度名称（如'睡眠与精力'）",
+        "使用 swiper 组件展示题目，每项 swiper-item 包含一道题的标题和 3 个选项卡片",
+        "选项卡片点击后：高亮选中项（绿色边框 + 背景色变化）→ 500ms 后自动切换到下一题（swiper 的 change 事件）",
+        "非最后一题：选完自动翻页；最后一题（第15题）选完后，底部显示'查看结果'按钮",
+        "底部有'上一题'按钮，点击 swiper 切换到前一题",
+        "返回已答题目时，之前选择的选项保持高亮",
+        "data 中维护 answers 对象 { questionId: score } 记录所有答案",
+        "点击'查看结果'：调用 calculator.calculateResult(answers) 计算结果，存入 globalData + storage.saveRecord()，跳转 result 页",
+        "点击手机返回或导航回首页时，弹窗 wx.showModal 确认'是否退出？已回答的题目会保留'"
+      ],
+      "priority": 10,
+      "passes": false,
+      "notes": "依赖 US-002 questions、US-003 calculator、US-004 storage、US-007 progress-bar"
+    },
+    {
+      "id": "US-011",
+      "title": "结果页 result 页面",
+      "description": "As a user, I want to see my assessment results with radar chart, scores, and suggestions so that I understand my sub-health status.",
+      "acceptanceCriteria": [
+        "从 globalData 或页面参数获取测评结果数据",
+        "顶部等级卡片：显示等级图标圆点（绿#52c41a/黄#faad14/橙#fa8c16/红#f5222d）、总分'X/30'、等级文字（生命力旺盛/需要关注/需要行动/需要就医）",
+        "使用 radar-chart 组件展示五维雷达图",
+        "雷达图下方维度得分列表：每行显示维度名 + 进度条（宽度=得分/6×100%）+ 'X/6' + 状态标签（良好/轻度预警/中度预警/重度预警）",
+        "得分最高的维度行文字标红色，最低的标绿色",
+        "改善建议区域：遍历 suggestions 数组，每个维度显示维度名 + 建议列表，仅展示 score>=3 的维度",
+        "页面底部固定免责声明：'本测评仅供健康自测参考，不能替代专业医疗诊断。如有持续不适，请及时前往正规医疗机构就诊。'",
+        "底部操作栏三个按钮：'分享给朋友'（触发 onShareAppMessage）/ '再测一次'（跳转 assessment）/ '查看历史'（跳转 history）",
+        "页面可滚动查看所有内容"
+      ],
+      "priority": 11,
+      "passes": false,
+      "notes": "依赖 US-003 calculator、US-006 suggestions、US-008 radar-chart"
+    },
+    {
+      "id": "US-012",
+      "title": "历史记录页 history 页面",
+      "description": "As a user, I want to see my past assessment records and score trends so that I can track changes over time.",
+      "acceptanceCriteria": [
+        "调用 storage.getRecords() 获取历史记录列表",
+        "无记录时显示空状态提示'还没有测评记录，去测一次吧'+'去测评'按钮跳转首页",
+        "顶部折线图区域：使用 Canvas 绘制，横轴为测评日期（取最近12个），纵轴为总分0-30",
+        "折线图绘制数据点并用折线连接，点旁标注分数",
+        "折线图下方为记录列表，每条卡片显示：测评日期（YYYY-MM-DD）、总分、等级图标圆点、等级文字",
+        "列表按时间倒序排列（最新在前）",
+        "点击某条记录：将该记录数据存入 globalData.lastResult，跳转 result 页面展示该次详情",
+        "页面顶部有'返回首页'导航"
+      ],
+      "priority": 12,
+      "passes": false,
+      "notes": "依赖 US-004 storage、US-003 calculator 数据结构"
+    },
+    {
+      "id": "US-013",
+      "title": "微信分享功能",
+      "description": "As a user, I want to share my result with WeChat friends so that they can also take the assessment.",
+      "acceptanceCriteria": [
+        "结果页 result.js 中实现 onShareAppMessage 方法",
+        "分享标题格式：'我的亚健康测评结果是【等级文字】，快来测测你的！'",
+        "分享路径 path 指向 /pages/index/index",
+        "分享卡片使用默认截图或自定义 imageUrl",
+        "好友点击分享卡片直接进入小程序首页开始测评"
+      ],
+      "priority": 13,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}

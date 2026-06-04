@@ -1,0 +1,70 @@
+<!-- pages/result/result.wxml -->
+<view class="page-container" wx:if="{{result}}">
+  <!-- 等级卡片 -->
+  <view class="level-card" style="background: linear-gradient(135deg, {{result.levelColor}}22 0%, #ffffff 100%);">
+    <view class="level-icon-wrap">
+      <text class="level-icon">{{result.levelIcon}}</text>
+    </view>
+    <view class="level-score">{{result.totalScore}}<text class="level-max">/{{result.maxScore}}</text></view>
+    <view class="level-text" style="color: {{result.levelColor}};">{{result.levelText}}</view>
+    <view class="level-title">{{result.title}}</view>
+    <view class="level-desc">{{result.desc}}</view>
+  </view>
+
+  <!-- 雷达图 -->
+  <view class="card">
+    <view class="section-title">五维健康画像</view>
+    <radar-chart dimensions="{{result.dimensions}}" levelColor="{{result.levelColor}}"></radar-chart>
+  </view>
+
+  <!-- 维度得分列表 -->
+  <view class="card">
+    <view class="section-title">维度详情</view>
+    <view class="dim-list">
+      <view class="dim-item {{item.score === maxScore ? 'dim-highest' : item.score === minScore ? 'dim-lowest' : ''}}"
+            wx:for="{{result.dimensions}}" wx:key="key">
+        <view class="dim-name">{{item.name}}</view>
+        <view class="dim-bar-wrap">
+          <view class="dim-bar-track">
+            <view class="dim-bar-fill" style="width: {{item.score / item.maxScore * 100}}%; background-color: {{result.levelColor}};"></view>
+          </view>
+        </view>
+        <view class="dim-score">{{item.score}}/{{item.maxScore}}</view>
+        <view class="tag {{item.tagClass}}">{{item.status}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 改善建议 -->
+  <view class="card" wx:if="{{hasSuggestions}}">
+    <view class="section-title">改善建议</view>
+    <view class="suggestion-group" wx:for="{{result.suggestions}}" wx:key="dimension">
+      <view class="suggestion-dim">
+        <text class="suggestion-dim-name">{{item.name}}</text>
+        <text class="suggestion-dim-score" style="color: {{result.levelColor}};">{{item.score}}/6</text>
+      </view>
+      <view class="suggestion-list">
+        <view class="suggestion-item" wx:for="{{item.items}}" wx:for-item="tip" wx:key="*this">
+          <text class="suggestion-dot">•</text>
+          <text class="suggestion-text">{{tip}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="advice-box">
+      <text class="advice-title">总建议</text>
+      <text class="advice-text">{{result.advice}}</text>
+    </view>
+  </view>
+
+  <!-- 免责声明 -->
+  <view class="disclaimer">
+    <text class="disclaimer-text">本测评仅供健康自测参考，不能替代专业医疗诊断。如有持续不适，请及时前往正规医疗机构就诊。</text>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <button class="btn-share" open-type="share">分享给朋友</button>
+    <button class="btn-primary btn-retest" bindtap="retest">再测一次</button>
+    <button class="btn-secondary btn-history" bindtap="goToHistory">历史记录</button>
+  </view>
+</view>

@@ -1,0 +1,35 @@
+/* components/progress-bar/progress-bar.wxss */
+.progress-bar-wrap {
+  padding: 0 32rpx;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.progress-text {
+  font-size: 28rpx;
+  color: #1a1a1a;
+  font-weight: bold;
+}
+
+.progress-percent {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.progress-track {
+  height: 12rpx;
+  background-color: #e8e8e8;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, #52c41a, #73d13d);
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}

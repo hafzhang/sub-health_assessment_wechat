@@ -1,0 +1,6 @@
+<!-- components/radar-chart/radar-chart.wxml -->
+<view class="radar-wrap">
+  <canvas type="2d" id="radarCanvas" class="radar-canvas"
+    style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;">
+  </canvas>
+</view>

@@ -1,0 +1,149 @@
+/* pages/index/index.wxss */
+.page-container {
+  padding: 0 0 40rpx 0;
+  min-height: 100vh;
+  background-color: #f7f8fa;
+}
+
+.banner {
+  text-align: center;
+  padding: 60rpx 32rpx 40rpx;
+  background: linear-gradient(135deg, #f6ffed 0%, #ffffff 100%);
+}
+
+.banner-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.banner-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+  margin-bottom: 12rpx;
+}
+
+.banner-subtitle {
+  font-size: 26rpx;
+  color: #666666;
+  margin-bottom: 40rpx;
+}
+
+.btn-start {
+  width: 80%;
+  margin: 0 auto;
+}
+
+/* 上次测评摘要 */
+.last-result {
+  cursor: pointer;
+}
+
+.last-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.last-result-label {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.last-result-link {
+  font-size: 26rpx;
+  color: #52c41a;
+}
+
+.last-result-body {
+  display: flex;
+  align-items: center;
+}
+
+.last-result-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  margin-right: 24rpx;
+}
+
+.last-result-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.last-result-score {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+}
+
+.last-result-level {
+  font-size: 26rpx;
+  margin-top: 4rpx;
+}
+
+/* 每日贴士 */
+.tip-card {
+  background: linear-gradient(135deg, #e6f7ff 0%, #ffffff 100%);
+}
+
+.tip-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.tip-tag {
+  font-size: 22rpx;
+  background: #52c41a;
+  color: #ffffff;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  margin-right: 16rpx;
+}
+
+.tip-label {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.tip-text {
+  font-size: 28rpx;
+  color: #1a1a1a;
+  line-height: 1.8;
+}
+
+/* 历史记录入口 */
+.history-entry {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 32rpx;
+}
+
+.history-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.history-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #1a1a1a;
+}
+
+.history-arrow {
+  font-size: 28rpx;
+  color: #cccccc;
+}
+
+/* 广告位 */
+.ad-placeholder {
+  margin: 24rpx;
+  min-height: 100rpx;
+}
